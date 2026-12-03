@@ -1,0 +1,14 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+scipy>=1.11
+scikit-learn>=1.4
+statsmodels>=0.14
+xgboost>=2.0
+joblib>=1.3
+pytest>=8.0
+jupyter
+nbconvert
+# Foundation model (Part 7). Downloads ~480 MB of weights from Hugging Face on first use.
+torch>=2.2
+chronos-forecasting>=2.0

@@ -1,0 +1,16 @@
+# Raw data is downloaded by the pipeline; do not commit it
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+# Processed hourly file (~5 MB) is recreated by scripts/download_data.py
+data/processed/*.csv
+outputs/model_objects/*
+!outputs/model_objects/.gitkeep
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,20 @@
+{
+  "benchmarks": 0.006465435028076172,
+  "sarima_fit_and_forecast": 994.3937735557556,
+  "sarima_single_fit": 124.78295183181763,
+  "xgboost_ablation_all_sets": 36.19002056121826,
+  "sarima_order": [
+    6,
+    0,
+    6
+  ],
+  "sarima_seasonal_order": [
+    1,
+    1,
+    1,
+    24
+  ],
+  "xgboost_best_set": "calendar",
+  "reference_benchmark": "seasonal_naive_weekly",
+  "foundation_source": "run"
+}

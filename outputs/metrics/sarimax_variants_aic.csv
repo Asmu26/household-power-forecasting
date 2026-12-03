@@ -1,0 +1,5 @@
+model,aic,bic,exog
+sarima,2142.0770638028753,2219.8578690365816,none
+sarimax_calendar,2152.471165998678,2266.549680341447,"w_sin1, w_cos1, w_sin2, w_cos2, w_sin3, w_cos3, is_weekend"
+sarimax_lagged_measured,2144.9474937667965,2238.284460047244,"Global_reactive_power_lag24, Voltage_lag24, Global_intensity_lag24"
+sarimax_measured_conditional,-6132.7013345549785,-6039.364368274531,"Global_reactive_power, Voltage, Global_intensity"

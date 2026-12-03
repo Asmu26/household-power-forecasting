@@ -1,0 +1,8 @@
+series,n,ADF_stat,ADF_p,ADF_lags,KPSS_stat,KPSS_p,ADF_says,KPSS_says
+"Hourly, level",34224,-9.571725026156882,2.278801333577475e-16,72,1.2892388868805846,0.01,stationary,non-stationary
+"Hourly, first difference (d=1)",34223,-39.48330694500686,0.0,72,0.005688263571059301,0.1,stationary,stationary
+"Hourly, seasonal difference (D=1, s=24)",34200,-33.67732789590001,0.0,72,0.007878920929266313,0.1,stationary,stationary
+"Hourly, d=1 and D=1 (s=24)",34199,-38.98399075256877,0.0,72,0.10294538684411528,0.1,stationary,stationary
+"Daily mean, level",1426,-3.40741717623476,0.010708604415393416,62,0.22769003415649217,0.1,stationary,stationary
+"Daily mean, first difference",1425,-7.838110285312006,6.038340632429074e-12,41,0.11338492653667291,0.1,stationary,stationary
+"Daily mean, weekly difference",1419,-5.378707286855715,3.7540360238216888e-06,55,0.05285035389465573,0.1,stationary,stationary

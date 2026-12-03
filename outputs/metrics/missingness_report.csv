@@ -1,0 +1,2 @@
+n_minutes,n_expected_minutes,n_missing_target,pct_missing_target,n_gaps,longest_gap_minutes,n_gaps_over_1h,n_gaps_over_1day,start,end
+2075259,2075259,25979,1.2518437457686005,71,7226,9,6,2006-12-16 17:24:00,2010-11-26 21:02:00
