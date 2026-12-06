@@ -1,8 +1,8 @@
 {
-  "benchmarks": 0.006465435028076172,
-  "sarima_fit_and_forecast": 994.3937735557556,
-  "sarima_single_fit": 124.78295183181763,
-  "xgboost_ablation_all_sets": 36.19002056121826,
+  "benchmarks": 0.0030732154846191406,
+  "sarima_fit_and_forecast": 351.2655539512634,
+  "sarima_single_fit": 49.7166748046875,
+  "xgboost_ablation_all_sets": 30.486189126968384,
   "sarima_order": [
     6,
     0,

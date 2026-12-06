@@ -66,6 +66,7 @@ household-power-forecasting/
 │   ├── download_data.py
 │   ├── sarima_grid_search.py   # the 147-model AIC search (slow; cached)
 │   ├── sarima_seasonal_sensitivity.py
+│   ├── run_chronos.py          # Chronos-2 in its own process (called by the pipeline)
 │   ├── run_pipeline.py         # main entry point
 │   └── build_notebooks.py
 ├── outputs/
@@ -86,7 +87,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Python 3.10+ is required (the code was developed with Python 3.13). Chronos-2 needs `torch` and `chronos-forecasting`, and it downloads about 480 MB of weights from Hugging Face the first time it is used. The pipeline still runs without them: it prints a message and skips the foundation model, or it re-uses `outputs/forecasts/chronos2_forecasts.csv` if that file exists.
+Python 3.10+ is required (the code was developed with Python 3.13). The pipeline runs Chronos-2 in a separate Python process via `scripts/run_chronos.py`, because loading PyTorch and XGBoost in the same process can crash Python on macOS (their OpenMP libraries conflict). Chronos-2 needs `torch` and `chronos-forecasting`, and it downloads about 480 MB of weights from Hugging Face the first time it is used. The pipeline still runs without them: it prints a message and skips the foundation model, or it re-uses `outputs/forecasts/chronos2_forecasts.csv` if that file exists.
 
 ### Google Colab
 

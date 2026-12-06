@@ -2,8 +2,8 @@
 ============================================================================================
 Dep. Variable:                  Global_active_power   No. Observations:                 1344
 Model:             SARIMAX(6, 0, 6)x(1, 1, [1], 24)   Log Likelihood               -1056.039
-Date:                              Thu, 03 Dec 2026   AIC                           2142.077
-Time:                                      20:40:49   BIC                           2219.858
+Date:                              Sun, 06 Dec 2026   AIC                           2142.077
+Time:                                      17:47:21   BIC                           2219.858
 Sample:                                  09-17-2010   HQIC                          2171.239
                                        - 11-11-2010                                         
 Covariance Type:                                opg                                         

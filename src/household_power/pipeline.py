@@ -130,31 +130,28 @@ def fig_sarima_diagnostics(res, name="07_sarima_residuals") -> None:
 # Foundation model stage (optional dependency)
 # ---------------------------------------------------------------------------
 def run_foundation(y: pd.Series, origins) -> dict:
-    # y must end at the test end; forecasts only use data before each origin
-    """Run Chronos-2 if available; otherwise load cached forecasts (e.g. produced
-    in Google Colab with notebooks/06_foundation_model.ipynb)."""
-    cache = C.FORECAST_DIR / "chronos2_forecasts.csv"
-    try:
-        from .models import foundation as FMOD
+    """Run Chronos-2 in a separate Python process, then load its forecasts.
 
-        results = {}
-        for name, cal in [("chronos2", False), ("chronos2_calendar", True)]:
-            fc, secs = FMOD.chronos2_forecast(y, origins, with_calendar=cal)
-            fc.columns = [f"{name}_{c}" if c != "origin" else c for c in fc.columns]
-            results[name] = (fc, secs)
-        merged = results["chronos2"][0].join(results["chronos2_calendar"][0].drop(columns="origin"))
-        merged.to_csv(cache)
-        test_index = merged.index
-        FMOD.context_sensitivity(y, origins, y.loc[test_index], y.loc[: test_index[0] - pd.Timedelta(hours=1)]) \
-            .to_csv(C.METRICS_DIR / "chronos2_context_sensitivity.csv", index=False)
-        json.dump({k: v[1] for k, v in results.items()}, open(C.METRICS_DIR / "chronos2_runtime.json", "w"))
-        return {"fc": merged, "source": "run"}
-    except Exception as err:  # noqa: BLE001
-        if cache.exists():
-            print(f"Chronos-2 not run here ({type(err).__name__}); using cached forecasts.")
-            return {"fc": pd.read_csv(cache, index_col=0, parse_dates=True), "source": "cache"}
-        print(f"Chronos-2 unavailable and no cache found ({err}). Skipping foundation model.")
-        return {"fc": None, "source": None}
+    Why a separate process: XGBoost and PyTorch each ship their own OpenMP
+    runtime. On macOS (Apple silicon) loading both into one process can crash
+    Python with a segmentation fault. scripts/run_chronos.py imports only
+    PyTorch, writes outputs/forecasts/chronos2_forecasts.csv and exits; the
+    pipeline then reads that file. If Chronos-2 cannot run (no internet, no
+    torch), an existing cached file is used, e.g. one produced in Google Colab.
+    """
+    import subprocess
+    import sys
+
+    cache = C.FORECAST_DIR / "chronos2_forecasts.csv"
+    script = C.PROJECT_ROOT / "scripts" / "run_chronos.py"
+    result = subprocess.run([sys.executable, str(script)], check=False)
+    if result.returncode == 0 and cache.exists():
+        return {"fc": pd.read_csv(cache, index_col=0, parse_dates=True), "source": "run"}
+    if cache.exists():
+        print(f"Chronos-2 did not run (exit code {result.returncode}); using cached forecasts.")
+        return {"fc": pd.read_csv(cache, index_col=0, parse_dates=True), "source": "cache"}
+    print("Chronos-2 unavailable and no cached forecasts found. Skipping foundation model.")
+    return {"fc": None, "source": None}
 
 
 # ---------------------------------------------------------------------------

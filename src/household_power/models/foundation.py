@@ -119,3 +119,26 @@ def context_sensitivity(y: pd.Series, origins, test: pd.Series, y_train: pd.Seri
                     "coverage80": E.coverage(test, fc["lo80"], fc["hi80"])})
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def run_and_save(y: pd.Series, origins) -> pd.DataFrame:
+    """Run both Chronos-2 variants and the context-length check; save the outputs.
+
+    Called by scripts/run_chronos.py in its own Python process (see pipeline.py).
+    """
+    import json
+
+    results = {}
+    for name, cal in [("chronos2", False), ("chronos2_calendar", True)]:
+        fc, secs = chronos2_forecast(y, origins, with_calendar=cal)
+        fc.columns = [f"{name}_{c}" if c != "origin" else c for c in fc.columns]
+        results[name] = (fc, secs)
+    merged = results["chronos2"][0].join(results["chronos2_calendar"][0].drop(columns="origin"))
+    C.ensure_dirs()
+    merged.to_csv(C.FORECAST_DIR / "chronos2_forecasts.csv")
+    test_index = merged.index
+    context_sensitivity(y, origins, y.loc[test_index], y.loc[: test_index[0] - pd.Timedelta(hours=1)]) \
+        .to_csv(C.METRICS_DIR / "chronos2_context_sensitivity.csv", index=False)
+    with open(C.METRICS_DIR / "chronos2_runtime.json", "w") as fh:
+        json.dump({k: v[1] for k, v in results.items()}, fh)
+    return merged
