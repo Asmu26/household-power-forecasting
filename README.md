@@ -15,7 +15,7 @@ Test period: 12–25 Nov 2010. There are 14 daily forecast origins at 00:00, and
 
 | Model | MAE (kW) | RMSE (kW) | MASE | Bias | RMSE skill vs weekly s-naive | DM p |
 |---|---|---|---|---|---|---|
-| Chronos-2 (zero-shot, target only) | 0.400 | 0.609 | 0.627 | −0.069 | 26.8% | 0.003 |
+| Chronos-2 (zero-shot, target only) | 0.400 | 0.609 | 0.626 | −0.069 | 26.8% | 0.003 |
 | Chronos-2 + calendar covariates | 0.402 | 0.607 | 0.630 | −0.079 | 27.0% | 0.004 |
 | XGBoost (direct multi-horizon) | 0.468 | 0.630 | 0.732 | +0.147 | 24.3% | 0.002 |
 | SARIMA(6,0,6)(1,1,1)₂₄ | 0.446 | 0.648 | 0.697 | −0.027 | 22.1% | 0.025 |
