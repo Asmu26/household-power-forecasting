@@ -17,10 +17,10 @@ Test period: 12–25 Nov 2010. There are 14 daily forecast origins at 00:00, and
 |---|---|---|---|---|---|---|
 | Chronos-2 (zero-shot, target only) | 0.400 | 0.609 | 0.627 | −0.069 | 26.8% | 0.003 |
 | Chronos-2 + calendar covariates | 0.402 | 0.607 | 0.630 | −0.079 | 27.0% | 0.004 |
-| XGBoost (direct multi-horizon) | 0.464 | 0.630 | 0.725 | +0.142 | 24.4% | 0.002 |
-| SARIMA(6,0,6)(1,1,1)₂₄ | 0.446 | 0.648 | 0.698 | −0.026 | 22.1% | 0.025 |
-| SARIMAX (lag-24 h measured exog) | 0.447 | 0.651 | 0.700 | −0.039 | 21.8% | 0.030 |
-| SARIMAX (calendar exog) | 0.453 | 0.653 | 0.708 | −0.026 | 21.6% | 0.027 |
+| XGBoost (direct multi-horizon) | 0.468 | 0.630 | 0.732 | +0.147 | 24.3% | 0.002 |
+| SARIMA(6,0,6)(1,1,1)₂₄ | 0.446 | 0.648 | 0.697 | −0.027 | 22.1% | 0.025 |
+| SARIMAX (lag-24 h measured exog) | 0.447 | 0.651 | 0.699 | −0.039 | 21.8% | 0.030 |
+| SARIMAX (calendar exog) | 0.452 | 0.652 | 0.707 | −0.027 | 21.7% | 0.026 |
 | **Seasonal naive (weekly)**, strongest benchmark | 0.573 | 0.832 | 0.897 | +0.063 | 0% | – |
 | Mean | 0.678 | 0.838 | 1.061 | −0.098 | −0.7% | 0.95 |
 | Seasonal naive (daily) | 0.585 | 0.906 | 0.915 | +0.017 | −8.8% | 0.46 |
